@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prism Panic Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="bg-grid"></div>
+
+  <main class="app" id="appRoot">
+    <section class="panel menu-panel" id="mainMenu">
+      <h1>Prism Panic Protocol</h1>
+      <p class="subtitle">Arcade Strategy • Route flux, purge glitches, chase unstable combos.</p>
+
+      <div class="menu-stats">
+        <div><span>Best Score</span><strong id="bestScoreMenu">0</strong></div>
+        <div><span>Theme</span><strong id="themeLabel">Neon</strong></div>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="playBtn" class="btn primary">Play</button>
+        <button id="howBtn" class="btn">How to Play</button>
+        <button id="soundBtn" class="btn">Sound: On</button>
+        <button id="themeBtn" class="btn">Toggle Theme</button>
+      </div>
+    </section>
+
+    <section class="panel game-panel hidden" id="gameScreen">
+      <header class="hud">
+        <div class="hud-item"><span>Score</span><strong id="scoreValue">0</strong></div>
+        <div class="hud-item"><span>Combo</span><strong id="comboValue">x1</strong></div>
+        <div class="hud-item"><span>Integrity</span><strong id="healthValue">5</strong></div>
+        <button id="pauseBtn" class="btn mini">Pause</button>
+      </header>
+
+      <div class="bars">
+        <div class="bar-wrap">
+          <label>Round Timer</label>
+          <div class="bar"><div id="timerBar" class="bar-fill timer"></div></div>
+        </div>
+        <div class="bar-wrap">
+          <label>Overcharge</label>
+          <div class="bar"><div id="chargeBar" class="bar-fill charge"></div></div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="gameCanvas" width="880" height="560"></canvas>
+        <div id="popupLayer" class="popup-layer"></div>
+      </div>
+
+      <div class="touch-controls" id="touchControls">
+        <button class="btn control" data-control="left">◀</button>
+        <button class="btn control action" data-control="pulse">PULSE</button>
+        <button class="btn control" data-control="right">▶</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="howModal">
+    <div class="modal-card">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Move router: <strong>Arrow keys / A D / swipe / on-screen controls</strong>.</li>
+        <li>Collect <span class="flux">Flux</span> capsules in your lane to score.</li>
+        <li>When a <span class="glitch">Glitch</span> enters the pulse zone, hit <strong>Space / Tap Pulse</strong> to purge it.</li>
+        <li>Missed glitches damage reactor integrity. At 0 integrity, run ends.</li>
+        <li>Keep streaks alive to boost combo and overcharge multiplier.</li>
+        <li>Survive each round timer to level up and increase difficulty.</li>
+      </ul>
+      <button id="closeHowBtn" class="btn primary">Got it</button>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="gameOverModal">
+    <div class="modal-card">
+      <h2 id="overTitle">Run Complete</h2>
+      <p>Final Score: <strong id="finalScore">0</strong></p>
+      <p>Best Score: <strong id="bestScoreOver">0</strong></p>
+      <div class="menu-buttons">
+        <button id="restartBtn" class="btn primary">Restart</button>
+        <button id="menuBtn" class="btn">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
